@@ -8,10 +8,17 @@ logger = logging.getLogger(__name__)
 class ChatService:
     """Business logic for chat interactions."""
 
-    async def generate_re(self, message: str) -> str:
+    async def generate_response(self, message: str):
         logger.info("Generating response")
 
-        return await llm_client.generate(message)
+        messages = [
+            {
+                "role":"user",
+                "content":message
+             }
+        ]
+        async for chunk in llm_client.generate(messages):
+            yield chunk
 
 
 chat_service = ChatService()
